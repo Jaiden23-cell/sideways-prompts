@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Lucide "undo-2", v1.95.0, ISC license. Recolored and placed on a navy tile. See docs/icon-notes.md. -->
   <rect width="64" height="64" rx="16" fill="#14172F"/>
-  <path d="M48 17C37 12 21 18 17 32c-3 10 2 18 10 20 9 2 16-4 15-11-1-8-11-10-19-4-10 8-9 20-3 29" fill="none" stroke="#FF5B36" stroke-width="6" stroke-linecap="round"/>
-  <path d="m25 50 9 16-13 2" fill="none" stroke="#FF5B36" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 -12) rotate(14 32 52)"/>
+  <g fill="none" stroke="#FF5B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(8 8) scale(2)">
+    <path d="M9 14 4 9l5-5"/>
+    <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>
+  </g>
 </svg>

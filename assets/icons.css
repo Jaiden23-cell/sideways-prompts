@@ -1,0 +1,35 @@
+/* Icon sizing and placement. Icon shapes come from Lucide (ISC license,
+   with Feather-derived icons under MIT). See docs/icon-notes.md. */
+
+.home-arrow {
+  right: -1%;
+  bottom: -12%;
+  width: clamp(120px, 14vw, 210px);
+  stroke-width: 1.5;
+}
+
+.door-glyph svg {
+  width: 52%;
+  height: 52%;
+}
+
+.pd-picked-x {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pd-picked-x svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ll-ending-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ll-ending-mark svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
