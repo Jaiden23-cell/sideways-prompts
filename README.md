@@ -45,6 +45,10 @@ Without a key, the core prompt makers still work and AI polish shows a clear "of
 
 For a hosted deployment, set `OPENAI_API_KEY` in the host's server-side environment variables. Do not put a key in a frontend file or commit it to the repository.
 
+## Icons
+
+All interface icons come from **Lucide** (`lucide-static@1.95.0`), an open-source icon library. Lucide is ISC licensed, and several icons also carry the Feather MIT notice. The icons are stored as inline SVG path data in `src/icons.js`; the favicon is the Lucide `undo-2` icon, recolored and placed on a navy tile. Icon names, source URLs, changes, and the full license notices are in [`docs/icon-notes.md`](docs/icon-notes.md).
+
 ## Hosting
 
 The project is set up for Vercel's static hosting plus one serverless function:
@@ -63,14 +67,17 @@ assets/base.css            reset, shared controls, home, and AI polish styles
 assets/workspaces.css      mode shell, Collide, and Third degree
 assets/deck-zine.css       Pressure deck and Un-beige
 assets/finale.css          Last line first, responsive rules, reduced motion
-assets/favicon.svg         small bent-arrow mark
+assets/icons.css           icon sizing and local overrides
+assets/favicon.svg         Lucide undo-2 mark on a navy tile
 src/generators.js          pure prompt engine and data pools
+src/icons.js               Lucide icon data and icon helper
 src/app.js                 views, state, interactions, copy, AI polish UI
 server.mjs                 local static server and local API route
 api/refine.js              Vercel serverless endpoint
 lib/refine.js              server-side OpenAI call and error mapping
 tests/generators.test.mjs  prompt-engine and response-parsing tests
 docs/superpowers/specs/    design record for this prototype set
+docs/icon-notes.md         icon sources, changes, and license notices
 ```
 
 The visual direction for each workspace is described in the design record. Local review screenshots are kept out of Git.
