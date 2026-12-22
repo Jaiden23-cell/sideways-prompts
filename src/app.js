@@ -21,6 +21,7 @@ import {
   thirdDegree,
   unbeige,
 } from './generators.js';
+import { icon } from './icons.js';
 
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
@@ -31,7 +32,7 @@ const MODES = [
     name: 'Collide',
     line: 'Slam two unrelated worlds into one plot.',
     sample: '“A night-shift lost-and-found desk × a heist before sunrise.”',
-    glyph: '×',
+    glyphIcon: 'x',
     homeBg: '#16183A',
     homeInk: '#F4F1FF',
     homeFont: "'Archivo Black', 'Arial Black', sans-serif",
@@ -41,7 +42,7 @@ const MODES = [
     name: 'Third degree',
     line: 'Turn three pointed questions into a scene with something to hide.',
     sample: '“She insists she never finished the jump.”',
-    glyph: '?',
+    glyphIcon: 'circle-question-mark',
     homeBg: '#EF4B33',
     homeInk: '#FFF5E9',
     homeFont: "'Barlow Condensed', 'Arial Narrow', sans-serif",
@@ -51,7 +52,7 @@ const MODES = [
     name: 'Pressure deck',
     line: 'Deal yourself hard rules and make them carry the story.',
     sample: '“Nobody speaks. One room only. A wrong number at the worst moment.”',
-    glyph: '▦',
+    glyphIcon: 'layout-grid',
     homeBg: '#FFD84A',
     homeInk: '#141838',
     homeFont: "'Bricolage Grotesque', 'Arial Black', sans-serif",
@@ -61,7 +62,7 @@ const MODES = [
     name: 'Un-beige',
     line: 'Take a safe prompt and remove everything predictable.',
     sample: '“A story about a lonely robot” becomes anything but that.',
-    glyph: '∅',
+    glyphIcon: 'circle-slash',
     homeBg: '#FF3D9A',
     homeInk: '#121012',
     homeFont: "'Syne', 'Arial Black', sans-serif",
@@ -71,7 +72,7 @@ const MODES = [
     name: 'Last line first',
     line: 'Pick the ending. Work backwards until it is earned.',
     sample: '“The apology arrives, but it is for the wrong thing.”',
-    glyph: '←',
+    glyphIcon: 'arrow-left',
     homeBg: '#0E1D19',
     homeInk: '#F0F4EF',
     homeFont: "'Instrument Serif', Georgia, serif",
@@ -297,6 +298,7 @@ function resultShell(mode) {
   }</section>`;
 }
 
+
 function refreshResult(mode) {
   if (state.route !== mode) return;
   const current = document.getElementById('result-panel');
@@ -360,9 +362,9 @@ function resultContent(mode, result) {
   if (mode === 'lastline') {
     return `<div class="ll-frames" aria-label="Reverse storyboard">
         <div class="ll-frame ll-frame--final"><span>Final frame</span><p>“${esc(result.ending.line)}”</p></div>
-        <div class="ll-frame-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12H5m0 0 6-6m-6 6 6 6"/></svg></div>
+        <div class="ll-frame-arrow" aria-hidden="true">${icon('arrow-left')}</div>
         <div class="ll-frame"><span>The choice</span><p>${esc(result.frames.turn.short)}</p></div>
-        <div class="ll-frame-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12H5m0 0 6-6m-6 6 6 6"/></svg></div>
+        <div class="ll-frame-arrow" aria-hidden="true">${icon('arrow-left')}</div>
         <div class="ll-frame"><span>The plant</span><p>${esc(result.frames.plant.short)}</p></div>
       </div>
       <p class="ll-frames-hint">Built backwards. Write forwards.</p>
@@ -379,20 +381,20 @@ function resultContent(mode, result) {
 function homeView() {
   const doors = MODES.map(
     (mode, index) => `<button class="door door--${mode.id}" type="button" data-nav="${mode.id}" style="--door-bg:${mode.homeBg};--door-ink:${mode.homeInk};--door-font:${mode.homeFont};--i:${index}">
-      <span class="door-glyph" aria-hidden="true">${mode.glyph}</span>
+      <span class="door-glyph" aria-hidden="true">${icon(mode.glyphIcon)}</span>
       <span class="door-copy">
         <span class="door-name">${mode.name}</span>
         <span class="door-line">${mode.line}</span>
       </span>
       <span class="door-sample">${mode.sample}</span>
-      <span class="door-enter"><span>Open</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></span>
+      <span class="door-enter"><span>Open</span>${icon('arrow-right')}</span>
     </button>`,
   ).join('');
 
   return `<div class="home">
     <header class="home-nav">
       <a class="home-logo" href="/" data-nav="home" aria-label="Sideways home">
-        <span class="home-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg></span>
+        <span class="home-logo-mark" aria-hidden="true">${icon('undo-2')}</span>
         <span>Sideways</span>
       </a>
       <span class="home-badge">Five prompt makers</span>
@@ -406,17 +408,14 @@ function homeView() {
             <span class="home-line"><span>from the</span></span>
             <span class="home-line"><span>wrong side.</span></span>
           </h1>
-          <svg class="home-arrow" viewBox="0 0 300 240" fill="none" aria-hidden="true">
-            <path d="M262 26C190 4 112 34 94 98c-14 52 18 98 74 108" stroke="currentColor" stroke-width="17" stroke-linecap="round"/>
-            <path d="M150 188 168 206 146 220" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          ${icon('corner-down-right', 'home-arrow')}
         </div>
         <div class="home-aside">
           <p>Most prompt tools ask what you want and hand you a tidy paragraph. These five start somewhere else: a collision, an interrogation, a deck of rules, a bad first draft, or the last line.</p>
           <div class="home-actions">
             <button class="home-random" type="button" data-action="random-route">
               Surprise me
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg>
+              ${icon('arrow-right')}
             </button>
             <span class="home-hint">Picks one of the five for you.</span>
           </div>
@@ -444,7 +443,7 @@ function homeView() {
 function modeBar(mode) {
   return `<header class="mode-bar">
     <button class="mode-brand" type="button" data-nav="home" aria-label="Sideways. Back to all five prototypes.">
-      <svg class="brand-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg>
+      ${icon('undo-2', 'brand-arrow')}
       <span>Sideways</span>
       <span class="brand-sub">all five</span>
     </button>
@@ -506,7 +505,7 @@ function collideView() {
 
       <button class="collide-run" type="button" data-action="collide-run">
         <span>Collide</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg>
+        ${icon('arrow-right')}
       </button>
       <p class="collide-tip">Each press keeps your worlds and finds a new set of rules.</p>
     </section>
@@ -588,7 +587,7 @@ function pressureView() {
       (card) => `<button class="pd-picked" type="button" data-action="pd-remove" data-id="${card.id}" data-kind="${card.kind}" aria-label="Remove rule: ${esc(card.label)}">
         <span class="pd-picked-kind">${card.kind}</span>
         <span class="pd-picked-label">${esc(card.label)}</span>
-        <span class="pd-picked-x" aria-hidden="true">×</span>
+        <span class="pd-picked-x" aria-hidden="true">${icon('x')}</span>
       </button>`,
     )
     .join('');
@@ -600,6 +599,7 @@ function pressureView() {
 
   return `<main class="mode-main pd-main">
     <header class="pd-head">
+
       <div class="pd-intro">
         <p class="mode-note">For writers who work best inside walls.</p>
         <h1 class="pd-title">The pressure deck</h1>
@@ -701,7 +701,7 @@ function lastLineView() {
   const endings = ENDINGS.map(
     (item) => `<button class="ll-ending" type="button" data-action="ll-ending" data-ending="${item.id}" aria-pressed="${ui.endingId === item.id}">
       <span>${esc(item.label)}</span>
-      <span class="ll-ending-mark" aria-hidden="true">${ui.endingId === item.id ? '●' : '○'}</span>
+      <span class="ll-ending-mark" aria-hidden="true">${icon(ui.endingId === item.id ? 'circle-dot' : 'circle')}</span>
     </button>`,
   ).join('');
   const costs = LAST_COSTS.map(
@@ -739,7 +739,7 @@ function lastLineView() {
         </div>
         <button class="ll-run" type="button" data-action="ll-run">
           <span>Build it backwards</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m0 0 6-6m-6 6 6 6"/></svg>
+          ${icon('arrow-left')}
         </button>
       </section>
       ${resultShell('lastline')}
@@ -900,6 +900,7 @@ function updatePressureResult(ui, { rerender = false, focus = null } = {}) {
   clearAiFor('pressure');
   if (rerender) {
     rerenderFocus(focus);
+
   } else {
     refreshResult('pressure');
   }
